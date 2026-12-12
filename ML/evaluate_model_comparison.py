@@ -47,13 +47,13 @@ import joblib
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import (
     accuracy_score, precision_recall_fscore_support, roc_auc_score,
 )
 from sklearn.preprocessing import label_binarize
 
-from train_model import load_raw_rows, build_symptom_vocabulary, vectorize, DATA_PATH, RANDOM_SEED
+from train_model import load_raw_rows, build_symptom_vocabulary, vectorize, build_case_groups, DATA_PATH, RANDOM_SEED
 
 OUT_DIR = os.path.join(os.path.dirname(__file__), "evaluation")
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -81,7 +81,7 @@ def get_candidate_models():
     }
 
 
-def evaluate_model(name, model_factory, X, y, skf, classes):
+def evaluate_model(name, model_factory, X, y, skf, classes, groups):
     """
     model_factory: a zero-arg callable returning a FRESH unfitted model
     instance (so each fold gets a clean model, never reusing fitted state).
@@ -104,7 +104,7 @@ def evaluate_model(name, model_factory, X, y, skf, classes):
     y_pred_oof = np.empty(len(y), dtype=object)
     y_proba_oof = np.zeros((len(y), n_classes))
 
-    for fold_i, (train_idx, test_idx) in enumerate(skf.split(X, y)):
+    for fold_i, (train_idx, test_idx) in enumerate(skf.split(X, y, groups)):
         model = model_factory()
         model.fit(X[train_idx], y[train_idx])
 
@@ -181,12 +181,13 @@ def main():
     classes = sorted(set(y))
     print(f"\nDataset: {X.shape[0]} samples, {X.shape[1]} features, {len(classes)} classes")
 
-    skf = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
+    groups = build_case_groups(rows)
+    skf = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
     model_factories = get_candidate_models()
 
     results = []
     for name, factory in model_factories.items():
-        results.append(evaluate_model(name, factory, X, y, skf, classes))
+        results.append(evaluate_model(name, factory, X, y, skf, classes, groups))
 
     winner_result, reason = select_winner(results)
     print("\n" + "=" * 70)

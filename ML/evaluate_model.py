@@ -39,7 +39,7 @@ import matplotlib.pyplot as plt
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
-from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.model_selection import StratifiedGroupKFold, cross_val_score
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -51,7 +51,7 @@ from sklearn.preprocessing import label_binarize
 
 from train_model import (
     load_raw_rows, build_symptom_vocabulary, vectorize,
-    manual_train_test_split, DATA_PATH, RANDOM_SEED,
+    build_case_groups, group_train_test_split, DATA_PATH, RANDOM_SEED,
 )
 
 OUT_DIR = os.path.join(os.path.dirname(__file__), "evaluation")
@@ -132,7 +132,10 @@ def main():
     header, rows = load_raw_rows(DATA_PATH)
     vocab = build_symptom_vocabulary(rows)
     X, y = vectorize(rows, vocab)
-    X_train, X_test, y_train, y_test = manual_train_test_split(X, y)
+    # Group-aware split, the same one train_model.py uses: copies of one case
+    # never land on both sides of the split.
+    groups = build_case_groups(rows)
+    X_train, X_test, y_train, y_test = group_train_test_split(X, y, groups)
 
     classes = sorted(set(y))
     n_classes = len(classes)
@@ -171,12 +174,12 @@ def main():
     print(f"       Train accuracy={train_accuracy:.4f} (gap: {train_accuracy - test_accuracy:.4f})")
 
     # -----------------------------------------------------------------
-    # 2. Stratified 5-fold cross-validation
+    # 2. Group-aware stratified 5-fold cross-validation
     # -----------------------------------------------------------------
-    print("\n[2/6] Running stratified 5-fold cross-validation...")
-    skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_SEED)
+    print("\n[2/6] Running group-aware stratified 5-fold cross-validation...")
+    skf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=RANDOM_SEED)
     cv_clf = model_builder()
-    cv_scores = cross_val_score(cv_clf, X, y, cv=skf, scoring="accuracy")
+    cv_scores = cross_val_score(cv_clf, X, y, cv=skf, groups=groups, scoring="accuracy")
     metrics["accuracy"]["cv_5fold_mean"] = round(float(cv_scores.mean()), 4)
     metrics["accuracy"]["cv_5fold_std"] = round(float(cv_scores.std()), 4)
     metrics["accuracy"]["cv_5fold_scores"] = [round(float(s), 4) for s in cv_scores]

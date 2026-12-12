@@ -21,115 +21,115 @@
     "random_state": 42
   },
   "accuracy": {
-    "test": 0.9244,
-    "train": 0.9522,
-    "overfitting_gap": 0.0278,
-    "cv_5fold_mean": 0.9237,
-    "cv_5fold_std": 0.0064,
+    "test": 0.9267,
+    "train": 0.9498,
+    "overfitting_gap": 0.0231,
+    "cv_5fold_mean": 0.9213,
+    "cv_5fold_std": 0.0089,
     "cv_5fold_scores": [
-      0.913,
-      0.9285,
-      0.9236,
-      0.922,
-      0.9317
+      0.935,
+      0.9089,
+      0.9268,
+      0.9187,
+      0.9171
     ]
   },
   "macro_avg": {
-    "precision": 0.9272,
-    "recall": 0.9256,
-    "f1": 0.923
+    "precision": 0.9306,
+    "recall": 0.9286,
+    "f1": 0.928
   },
   "weighted_avg": {
-    "precision": 0.9334,
-    "recall": 0.9244,
-    "f1": 0.9256
+    "precision": 0.9298,
+    "recall": 0.9267,
+    "f1": 0.9266
   },
   "feature_importance_method": "mean_abs_coefficient",
   "top_20_feature_importance": [
     {
       "symptom": "vomiting",
-      "importance": 0.79404
+      "importance": 0.77364
     },
     {
       "symptom": "fatigue",
-      "importance": 0.71506
+      "importance": 0.73674
     },
     {
       "symptom": "abdominal_pain",
-      "importance": 0.70565
+      "importance": 0.67267
     },
     {
       "symptom": "yellowish_skin",
-      "importance": 0.67881
+      "importance": 0.65592
     },
     {
       "symptom": "skin_rash",
-      "importance": 0.66031
+      "importance": 0.64963
     },
     {
       "symptom": "itching",
-      "importance": 0.6357
-    },
-    {
-      "symptom": "joint_pain",
-      "importance": 0.63069
-    },
-    {
-      "symptom": "nausea",
-      "importance": 0.63039
+      "importance": 0.64816
     },
     {
       "symptom": "high_fever",
-      "importance": 0.62019
+      "importance": 0.64676
     },
     {
-      "symptom": "diarrhoea",
-      "importance": 0.61374
-    },
-    {
-      "symptom": "loss_of_appetite",
-      "importance": 0.59993
+      "symptom": "joint_pain",
+      "importance": 0.64361
     },
     {
       "symptom": "yellowing_of_eyes",
-      "importance": 0.58479
-    },
-    {
-      "symptom": "chest_pain",
-      "importance": 0.57823
+      "importance": 0.63067
     },
     {
       "symptom": "headache",
-      "importance": 0.57771
+      "importance": 0.61175
+    },
+    {
+      "symptom": "nausea",
+      "importance": 0.60989
+    },
+    {
+      "symptom": "diarrhoea",
+      "importance": 0.59966
+    },
+    {
+      "symptom": "chest_pain",
+      "importance": 0.57483
     },
     {
       "symptom": "dark_urine",
-      "importance": 0.54754
+      "importance": 0.55592
+    },
+    {
+      "symptom": "loss_of_appetite",
+      "importance": 0.55289
     },
     {
       "symptom": "chills",
-      "importance": 0.48871
+      "importance": 0.49744
     },
     {
       "symptom": "breathlessness",
-      "importance": 0.48048
+      "importance": 0.49123
     },
     {
       "symptom": "cough",
-      "importance": 0.47747
+      "importance": 0.44903
     },
     {
       "symptom": "muscle_pain",
-      "importance": 0.45922
+      "importance": 0.44526
     },
     {
-      "symptom": "excessive_hunger",
-      "importance": 0.44114
+      "symptom": "lethargy",
+      "importance": 0.43142
     }
   ],
   "roc_auc": {
     "macro_ovr": 0.9987,
-    "weighted_ovr": 0.9986
+    "weighted_ovr": 0.9987
   },
   "dataset": {
     "total_rows": 6150,
